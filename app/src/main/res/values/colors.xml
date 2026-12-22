@@ -1,0 +1,10 @@
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="dark_gray">#FF212121</color>
+    <color name="semi_transparent">#B3000000</color>
+    <color name="red_accent">#FFD50000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="text_primary">#FFEEEEEE</color>
+    <color name="text_secondary">#FFB0BEC5</color>
+    <color name="fov_circle">#FFFFFF</color>
+</resources>
