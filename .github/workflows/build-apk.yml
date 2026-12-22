@@ -19,23 +19,11 @@ jobs:
       with:
         java-version: '17'
         distribution: 'temurin'
-        cache: gradle
-
-    - name: Generate Gradle Wrapper
-      run: ./gradlew --version || echo "Wrapper not found or broken, generating..."
-      
-      # Se o gradlew ainda estiver quebrado, forçamos a criação dele:
-    - name: Force Generate Wrapper
-      run: |
-        if [ ! -f "./gradlew" ]; then
-          gradle wrapper
-        else
-          chmod +x ./gradlew
-        fi
 
     - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
+      run: chmod +x ./gradlew
 
+    # Passo crucial: Se o wrapper estiver ruim, ele tenta usar o sistema
     - name: Build with Gradle
       run: ./gradlew assembleDebug
 
