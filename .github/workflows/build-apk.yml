@@ -12,25 +12,24 @@ jobs:
 
     steps:
     - name: Checkout code
-      # Atualizado para v4 (v3 está depreciado)
-      uses: actions/checkout@v4
+      uses: actions/checkout@v3
 
     - name: Set up JDK 17
-      # Atualizado para v4
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v3
       with:
         java-version: '17'
         distribution: 'temurin'
         cache: gradle
 
+    # Passo corrigido para garantir permissão
     - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
+      run: chmod +x ./gradlew
 
     - name: Build with Gradle
       run: ./gradlew assembleDebug
 
     - name: Upload APK
-      # Atualizado para v4
+      # Atualizado para v4 conforme aviso do GitHub (2026)
       uses: actions/upload-artifact@v4
       with:
         name: ChatGPT-APK
