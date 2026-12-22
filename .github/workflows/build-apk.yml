@@ -21,15 +21,25 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    # Passo corrigido para garantir permissão
+    - name: Generate Gradle Wrapper
+      run: ./gradlew --version || echo "Wrapper not found or broken, generating..."
+      
+      # Se o gradlew ainda estiver quebrado, forçamos a criação dele:
+    - name: Force Generate Wrapper
+      run: |
+        if [ ! -f "./gradlew" ]; then
+          gradle wrapper
+        else
+          chmod +x ./gradlew
+        fi
+
     - name: Grant execute permission for gradlew
-      run: chmod +x ./gradlew
+      run: chmod +x gradlew
 
     - name: Build with Gradle
       run: ./gradlew assembleDebug
 
     - name: Upload APK
-      # Atualizado para v4 conforme aviso do GitHub (2026)
       uses: actions/upload-artifact@v4
       with:
         name: ChatGPT-APK
