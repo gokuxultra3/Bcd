@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">ChatGPT</string>
+    <string name="title_activity_main">ChatGPT FF</string>
+    <string name="start_service">Iniciar Painel</string>
+    <string name="stop_service">Parar Painel</string>
+    <string name="permission_rationale">Precisa de permissão para desenhar sobre a tela.</string>
+</resources>
